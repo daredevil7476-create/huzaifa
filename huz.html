@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"VERTEX"</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #02172d;
+            text-align: center;
+        }
+        
+        
+        .page {
+            background: rgb(224, 218, 218);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        
+        .hidden {
+            display: none;
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            
+        }
+        
+        h1 {
+            color: #7d7aad;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #0d1e31;
+            border: none;
+            border-radius: 5px;
+        }
+        div{
+            color: #464193;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div id="page1" class="page">
+        <h1>VertechX</h1>
+        <button id="registerButton">Register</button>
+    </div>
+
+    
+    <div id="page2" class="page hidden">
+        <h1>ENTER THE DETAILS</h1>
+        <form id="registerationform">
+        <DIV>
+            <label for="name">NAME:</label>
+        <input type="text" id="name" name="name" placeholder="ronoroa" required>
+        </DIV>
+        <br>
+        <DIV>
+            <label for="usn">_USN_:</label>
+        <input type="text" id="usn" name="usn" placeholder="1MJ2XXXXX" required>
+        </DIV>
+        <br>
+        <div>
+             <label for="mail">EMAIL::</label>
+        <input type="email" id="mail" name="mail" placeholder="gdg@gmail.com" required>
+        </div>
+        <br>
+        <div>
+            <input type="reset">
+        </div>
+        <br>
+        <button id="submitButton">SUBMIT</button>
+        
+        
+    </form>
+
+        
+    </div>
+
+    <div id="page3" class="page hidden">
+        <h1>Thank You for Registering!</h1>
+        <p>Your registration was successful.</p>
+        <button id="goHomeButton">Go Home</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const registerButton = document.getElementById('registerButton');
+            const registrationForm = document.getElementById('registrationForm');
+            const goHomeButton = document.getElementById('goHomeButton');
+
+            registerButton.addEventListener('click', () => {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+            });
+
+            registrationForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                page2.classList.add('hidden');
+
+                page3.classList.remove('hidden');
+            });
+
+            goHomeButton.addEventListener('click', () => {
+                page3.classList.add('hidden');
+                page1.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
